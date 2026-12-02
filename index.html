@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAOS UNIVERSE 🌈</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(
+        120deg,
+        #ff006e,
+        #8338ec,
+        #3a86ff,
+        #06d6a0,
+        #ffbe0b
+    );
+    background-size: 400% 400%;
+    animation: rainbow 12s ease infinite;
+    text-align: center;
+}
+
+@keyframes rainbow {
+    0% {background-position: 0% 50%}
+    50% {background-position: 100% 50%}
+    100% {background-position: 0% 50%}
+}
+
+header {
+    padding: 70px 20px 30px;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 90px);
+    font-weight: 900;
+    text-shadow: 4px 5px 0 #222;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% {transform: translateY(-12px)}
+}
+
+header p {
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+.clock {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 25px;
+    text-shadow: 2px 2px 5px #222;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    padding: 35px 20px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255,255,255,0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-12px) rotate(2deg) scale(1.04);
+    background: rgba(255,255,255,0.35);
+}
+
+.card h2 {
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+.emoji {
+    font-size: 55px;
+}
+
+button {
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px;
+    background: white;
+    color: #8338ec;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.12);
+    background: #222;
+    color: white;
+}
+
+.result {
+    font-size: 20px;
+    margin-top: 20px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    padding: 45px 20px;
+    font-size: 17px;
+}
+
+.bubble {
+    position: fixed;
+    bottom: -100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    pointer-events: none;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>WELCOME TO CHAOS 🌈</h1>
+    <p>A completely unnecessary website. And that's the beauty of it.</p>
+    <div class="clock" id="clock"></div>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <div class="emoji">🎲</div>
+        <h2>Randomness</h2>
+        <p>Feeling lucky?</p>
+        <button onclick="randomFact()">SURPRISE ME</button>
+        <div class="result" id="fact">Nothing here. Yet.</div>
+    </div>
+
+    <div class="card">
+        <div class="emoji">🎨</div>
+        <h2>Colour Machine</h2>
+        <p>Change the entire universe.</p>
+        <button onclick="changeColor()">CHANGE COLOUR</button>
+        <div class="result" id="colour">Let's go!</div>
+    </div>
+
+    <div class="card">
+        <div class="emoji">💥</div>
+        <h2>Chaos Button</h2>
+        <p>There is absolutely no reason to click this.</p>
+        <button onclick="explode()">DESTROY THE PEACE</button>
+        <div class="result" id="chaos">😇</div>
+    </div>
+
+    <div class="card">
+        <div class="emoji">🔮</div>
+        <h2>Fortune Teller</h2>
+        <p>Your future awaits.</p>
+        <button onclick="fortune()">REVEAL FUTURE</button>
+        <div class="result" id="future">The universe is silent...</div>
+    </div>
+
+</div>
+
+<footer>
+    Made with absolutely zero purpose. ❤️
+    <br><br>
+    © 2026 CHAOS UNIVERSE
+</footer>
+
+<script>
+const facts = [
+    "A day on Venus is longer than its year.",
+    "Octopuses have three hearts.",
+    "Bananas are berries.",
+    "Sharks existed before trees.",
+    "Honey never spoils.",
+    "Wombats produce cube-shaped poop.",
+    "Your brain is constantly changing.",
+    "There are more stars than you can imagine."
+];
+
+const fortunes = [
+    "Something unexpected is coming 👀",
+    "You will laugh at something stupid today 😂",
+    "A good surprise is waiting for you 🎁",
+    "Trust your instincts.",
+    "Your future looks colourful 🌈",
+    "Someone might be thinking about you ❤️",
+    "Today is your lucky day 🍀"
+];
+
+function randomFact() {
+    document.getElementById("fact").textContent =
+        facts[Math.floor(Math.random() * facts.length)];
+}
+
+function changeColor() {
+    const color = "#" + Math.floor(Math.random()*16777215)
+        .toString(16).padStart(6, "0");
+
+    document.body.style.background = color;
+    document.body.style.animation = "none";
+
+    document.getElementById("colour").textContent = color;
+}
+
+function explode() {
+    document.getElementById("chaos").textContent =
+        ["💥 BOOM!", "🤯 WHAT JUST HAPPENED?", "🌈 CHAOS!", "🦄 UNICORN ATTACK!"]
+        [Math.floor(Math.random()*4)];
+
+    for(let i = 0; i < 35; i++) {
+        const particle = document.createElement("div");
+        particle.textContent = ["🎉","✨","💖","🔥","🌈","⭐"]
+            [Math.floor(Math.random()*6)];
+
+        particle.style.position = "fixed";
+        particle.style.left = Math.random()*100 + "vw";
+        particle.style.top = Math.random()*100 + "vh";
+        particle.style.fontSize = "30px";
+        particle.style.pointerEvents = "none";
+        particle.style.zIndex = "9999";
+
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 1800);
+    }
+}
+
+function fortune() {
+    document.getElementById("future").textContent =
+        fortunes[Math.floor(Math.random()*fortunes.length)];
+}
+
+function updateClock() {
+    document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString();
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+function createBubble() {
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+
+    const size = Math.random()*45+10;
+    bubble.style.width = size+"px";
+    bubble.style.height = size+"px";
+    bubble.style.left = Math.random()*100+"vw";
+    bubble.style.animationDuration = (Math.random()*8+5)+"s";
+
+    document.body.appendChild(bubble);
+
+    setTimeout(() => bubble.remove(), 14000);
+}
+
+setInterval(createBubble, 500);
+</script>
+
+</body>
+</html>
